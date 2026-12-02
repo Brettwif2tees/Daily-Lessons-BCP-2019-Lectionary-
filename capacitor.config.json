@@ -1,0 +1,8 @@
+{
+  "appId": "app.dailylessons.bcp",
+  "appName": "Daily Lessons",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#f4ecd8"
+  }
+}

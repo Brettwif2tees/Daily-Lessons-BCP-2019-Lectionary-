@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Daily Lessons</string>
+    <string name="title_activity_main">Daily Lessons</string>
+    <string name="package_name">app.dailylessons.bcp</string>
+    <string name="custom_url_scheme">app.dailylessons.bcp</string>
+</resources>

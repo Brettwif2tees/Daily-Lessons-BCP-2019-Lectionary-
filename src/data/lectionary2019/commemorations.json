@@ -1,0 +1,1886 @@
+{
+  "sanctorale": [
+    {
+      "name": "The Circumcision and Holy Name of our Lord Jesus Christ",
+      "month": 1,
+      "day": 1,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Vedanayagam Samuel Azariah, Bishop in South India, Evangelist, 1945",
+      "month": 1,
+      "day": 2,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "The Epiphany: The Manifestation of Christ to the Gentiles",
+      "month": 1,
+      "day": 6,
+      "rank": "Principal Feast",
+      "precedence": 1
+    },
+    {
+      "name": "William Laud, Archbishop of Canterbury, Martyr, 1645",
+      "month": 1,
+      "day": 10,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Hilary of Poitiers, Bishop and Teacher of the Faith, 367",
+      "month": 1,
+      "day": 13,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Kentigern, Missionary to Strathclyde and Cumbria, 603",
+      "month": 1,
+      "day": 14,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Anthony, Hermit in Egypt, 356",
+      "month": 1,
+      "day": 17,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Confession of Peter the Apostle",
+      "month": 1,
+      "day": 18,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Wulfstan, Bishop of Worcester, 1095",
+      "month": 1,
+      "day": 19,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Fabian, Bishop of Rome and Martyr, 250",
+      "month": 1,
+      "day": 20,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Agnes, Martyr at Rome, 304",
+      "month": 1,
+      "day": 21,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Vincent, Deacon of Saragossa, Martyr, 304",
+      "month": 1,
+      "day": 22,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Conversion of Paul the Apostle",
+      "month": 1,
+      "day": 25,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Timothy and Titus, Companions of Paul the Apostle",
+      "month": 1,
+      "day": 26,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Lydia, Dorcas and Phoebe, Helpers of the Apostles",
+      "month": 1,
+      "day": 27,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Thomas Aquinas, Dominican Friar and Teacher of the Faith, 1274",
+      "month": 1,
+      "day": 28,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Charles, King and Martyr, 1649",
+      "month": 1,
+      "day": 30,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Samuel Shoemaker, Priest and Renewer of Society, 1963",
+      "month": 1,
+      "day": 31,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Brigid, Abbess of Kildare, 523",
+      "month": 2,
+      "day": 1,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "The Presentation of Our Lord Jesus Christ in the Temple (Candlemas)",
+      "month": 2,
+      "day": 2,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Anskar, Bishop of Hamburg and Missionary to Denmark and Sweden, 865",
+      "month": 2,
+      "day": 3,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Cornelius the Centurion",
+      "month": 2,
+      "day": 4,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Martyrs of Japan, 1597",
+      "month": 2,
+      "day": 5,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Scholastica, Abbess, 543",
+      "month": 2,
+      "day": 10,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Absalom Jones, First African American Priest, 1818",
+      "month": 2,
+      "day": 13,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Cyril and Methodius, Apostles to the Slavs, 869, 885",
+      "month": 2,
+      "day": 14,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Thomas Bray, Priest and Missionary, founder of SPG and SPCK, 1730",
+      "month": 2,
+      "day": 15,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Janani Luwum, Archbishop of Uganda and Martyr, 1977",
+      "month": 2,
+      "day": 17,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Martin Luther, Reformer of the Church, 1546",
+      "month": 2,
+      "day": 18,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Polycarp, Bishop of Smyrna, Martyr, 156",
+      "month": 2,
+      "day": 23,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Matthias the Apostle",
+      "month": 2,
+      "day": 24,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "George Herbert, Priest and Poet, 1633",
+      "month": 2,
+      "day": 27,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John Cassian, Monk and Teacher of the Faith, 453",
+      "month": 2,
+      "day": 28,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "David, Bishop of Menevia, Apostle of Wales, 601",
+      "month": 3,
+      "day": 1,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Chad, Bishop of Lichfield and Missionary, 672",
+      "month": 3,
+      "day": 2,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John and Charles Wesley, Priests and Reformers of the Church, 1791, 1788",
+      "month": 3,
+      "day": 3,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Perpetua and Her Companions, Martyrs at Carthage, 203",
+      "month": 3,
+      "day": 7,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Felix, Bishop and Missionary to the Angles, 647",
+      "month": 3,
+      "day": 8,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Robert Machray, First Primate of Canada, 1904",
+      "month": 3,
+      "day": 10,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Gregory the Great, Bishop of Rome and Teacher of the Faith, 604",
+      "month": 3,
+      "day": 12,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Patrick, Bishop and Apostle to the Irish, 461",
+      "month": 3,
+      "day": 17,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Cyril, Bishop of Jerusalem and Teacher of the Faith, 386",
+      "month": 3,
+      "day": 18,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Joseph, Husband of the Virgin Mary and Guardian of Jesus",
+      "month": 3,
+      "day": 19,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Cuthbert, Bishop-Abbot of Lindisfarne and Missionary, 687",
+      "month": 3,
+      "day": 20,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Thomas Cranmer, Archbishop of Canterbury and Martyr, 1556",
+      "month": 3,
+      "day": 21,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "James DeKoven, Priest, 1879",
+      "month": 3,
+      "day": 22,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Gregory the Illuminator, Missionary to Armenia, 333",
+      "month": 3,
+      "day": 23,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "The Annunciation of our Lord Jesus Christ to the Virgin Mary",
+      "month": 3,
+      "day": 25,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Charles Henry Brent, Bishop and Missionary to the Philippines, 1929",
+      "month": 3,
+      "day": 27,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John Keble, Priest, Reformer of the Church, 1866",
+      "month": 3,
+      "day": 29,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John Donne, Priest and Poet, 1631",
+      "month": 3,
+      "day": 31,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Frederick Denison Maurice, Priest and Renewer of Society, 1872",
+      "month": 4,
+      "day": 1,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Henry Budd, First Native Priest in Canada, 1850",
+      "month": 4,
+      "day": 2,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "James Lloyd Breck, Priest and Missionary, 1879",
+      "month": 4,
+      "day": 3,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Martin Luther King, Jr., Renewer of Society, 1968",
+      "month": 4,
+      "day": 4,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Tikhon, Bishop and Ecumenist, 1925",
+      "month": 4,
+      "day": 7,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "William Augustus Muhlenberg, Priest, Reformer of the Church and Society, 1877",
+      "month": 4,
+      "day": 8,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "William Law, Priest and Teacher of the Faith, 1761",
+      "month": 4,
+      "day": 10,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "George Augustus Selwyn, Bishop and Missionary to New Zealand, 1878",
+      "month": 4,
+      "day": 11,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Adoniram Judson, Missionary to Burma, 1850",
+      "month": 4,
+      "day": 12,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Alphege, Archbishop of Canterbury and Martyr, 1012",
+      "month": 4,
+      "day": 19,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Anselm, Archbishop of Canterbury and Teacher of the Faith, 1109",
+      "month": 4,
+      "day": 21,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "George, Martyr, c. 304",
+      "month": 4,
+      "day": 23,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Arthur Michael Ramsey, Archbishop of Canterbury, Ecumenist and Teacher of the Faith, 1988",
+      "month": 4,
+      "day": 24,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Mark the Evangelist",
+      "month": 4,
+      "day": 25,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Catherine of Siena, Reformer of the Church, 1380",
+      "month": 4,
+      "day": 29,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Philip and James, Apostles",
+      "month": 5,
+      "day": 1,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Athanasius, Bishop of Alexandria and Teacher of the Faith, 373",
+      "month": 5,
+      "day": 2,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Julian of Norwich, Anchoress, c. 1417",
+      "month": 5,
+      "day": 8,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Gregory of Nazianzus, Bishop of Constantinople and Teacher of the Faith, 389",
+      "month": 5,
+      "day": 9,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Pachomius, Abbot of Tabennisi, 346",
+      "month": 5,
+      "day": 15,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "The Martyrs of the Sudan, 2011",
+      "month": 5,
+      "day": 16,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Dunstan, Archbishop of Canterbury and Reformer of the Church, 988",
+      "month": 5,
+      "day": 19,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Alcuin, Deacon and Abbot of Tours, 804",
+      "month": 5,
+      "day": 20,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Helena, Mother of Constantine, Protector of the Holy Places, 330",
+      "month": 5,
+      "day": 21,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Jackson Kemper, First Missionary Bishop in the United States, 1870",
+      "month": 5,
+      "day": 24,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Bede the Venerable, Priest and Monk of Jarrow, 735",
+      "month": 5,
+      "day": 25,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Augustine, First Archbishop of Canterbury and Missionary, 605",
+      "month": 5,
+      "day": 26,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John Calvin, Reformer of the Church, 1564",
+      "month": 5,
+      "day": 27,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Josephine Butler, Renewer of Society, 1906",
+      "month": 5,
+      "day": 30,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "The Visitation of the Virgin Mary to Elizabeth and Zechariah",
+      "month": 5,
+      "day": 31,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Justin, Teacher of the Faith and Martyr at Rome, c. 165",
+      "month": 6,
+      "day": 1,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Blandina and Her Companions, Martyrs at Lyons, 177",
+      "month": 6,
+      "day": 2,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "The Martyrs of Uganda, 1886, 1977",
+      "month": 6,
+      "day": 3,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John XXIII, Bishop of Rome, Ecumenist, and Reformer of the Church, 1963",
+      "month": 6,
+      "day": 4,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Boniface, Archbishop of Mainz, Missionary to the Germans, Martyr, 754",
+      "month": 6,
+      "day": 5,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "William Grant Broughton, Bishop and Missionary to Australia, 1853",
+      "month": 6,
+      "day": 6,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Thomas Ken, Bishop of Bath and Wells, Non-juror, 1711",
+      "month": 6,
+      "day": 8,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Columba, Abbot of Iona and Missionary to the Scots, 597",
+      "month": 6,
+      "day": 9,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Ephrem of Edessa, Deacon and Teacher of the Faith, 373",
+      "month": 6,
+      "day": 10,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Barnabas the Apostle",
+      "month": 6,
+      "day": 11,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Basil the Great, Bishop of Caesarea and Teacher of the Faith, 379",
+      "month": 6,
+      "day": 14,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Evelyn Underhill, Teacher of the Faith, 1941",
+      "month": 6,
+      "day": 15,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Bernard Mizeki, Catechist and Martyr in Rhodesia, 1896",
+      "month": 6,
+      "day": 18,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Sundar Singh, Evangelist in India and Teacher of the Faith, 1929",
+      "month": 6,
+      "day": 19,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Alban, First Martyr of Britain, c. 250",
+      "month": 6,
+      "day": 22,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "The Nativity of John the Baptist",
+      "month": 6,
+      "day": 24,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Cyril of Alexandria, Bishop and Teacher of the Faith, 444",
+      "month": 6,
+      "day": 27,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Irenaeus, Bishop of Lyons and Teacher of the Faith, 200",
+      "month": 6,
+      "day": 28,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Peter and Paul, Apostles",
+      "month": 6,
+      "day": 29,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Canada Day (Canada)",
+      "month": 7,
+      "day": 1,
+      "rank": "National Day (Canada)",
+      "precedence": 5
+    },
+    {
+      "name": "Independence Day (United States)",
+      "month": 7,
+      "day": 4,
+      "rank": "National Day (United States)",
+      "precedence": 5
+    },
+    {
+      "name": "Benedict of Nursia, Abbot of Monte Cassino, c. 550",
+      "month": 7,
+      "day": 11,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Nathan S\u00f6derblom, Archbishop of Uppsala and Ecumenist, 1931",
+      "month": 7,
+      "day": 12,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Olga and Vladimir, Patrons of the Church in Russia, 969, 1016",
+      "month": 7,
+      "day": 15,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "William White, Bishop of Pennsylvania and First Primate of the Church in the USA, 1836",
+      "month": 7,
+      "day": 17,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Macrina, Nun and Teacher of the Faith, 379",
+      "month": 7,
+      "day": 18,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Gregory, Bishop of Nyssa and Teacher of the Faith, 396",
+      "month": 7,
+      "day": 19,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Margaret of Antioch, Martyr, 4th c.",
+      "month": 7,
+      "day": 20,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Mary Magdalene",
+      "month": 7,
+      "day": 22,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Thomas \u00e0 Kempis, Priest and Teacher of the Faith, 1471",
+      "month": 7,
+      "day": 24,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "James the Elder, Apostle",
+      "month": 7,
+      "day": 25,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "The Parents of the Virgin Mary",
+      "month": 7,
+      "day": 26,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "William Reed Huntington, Priest and Ecumenist, 1909",
+      "month": 7,
+      "day": 27,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Lazarus, Mary and Martha of Bethany, Companions of our Lord",
+      "month": 7,
+      "day": 29,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "William Wilberforce, Renewer of Society, 1833",
+      "month": 7,
+      "day": 30,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Joseph of Arimathea",
+      "month": 8,
+      "day": 1,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Oswald, King of Northumbria and Martyr, 642",
+      "month": 8,
+      "day": 5,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "The Transfiguration of Our Lord Jesus Christ",
+      "month": 8,
+      "day": 6,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "John Mason Neale, Priest and Reformer of the Church, 1866",
+      "month": 8,
+      "day": 7,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Dominic, Priest and Friar, 1221",
+      "month": 8,
+      "day": 8,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Herman, Monk and Missionary to the Native Alaskans, 1837",
+      "month": 8,
+      "day": 9,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Laurence, Deacon and Martyr at Rome, 258",
+      "month": 8,
+      "day": 10,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Clare, Abbess of Assisi, 1253",
+      "month": 8,
+      "day": 11,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Charles Inglis, First Bishop of Canada, 1787",
+      "month": 8,
+      "day": 12,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Jeremy Taylor, Bishop of Down and Connor and Teacher of the Faith, 1667",
+      "month": 8,
+      "day": 13,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Roger Schutz, Monk of Taiz\u00e9 and Ecumenist, 2005",
+      "month": 8,
+      "day": 14,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "The Virgin Mary, Mother of our Lord Jesus Christ",
+      "month": 8,
+      "day": 15,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Bernard, Abbot of Clairvaux and Teacher of the Faith, 1153",
+      "month": 8,
+      "day": 20,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Jonathan Myrick Daniels, Martyr, 1965",
+      "month": 8,
+      "day": 21,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Bartholomew the Apostle",
+      "month": 8,
+      "day": 24,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Louis, King of France, 1270",
+      "month": 8,
+      "day": 25,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Monica, Mother of Augustine of Hippo, 387",
+      "month": 8,
+      "day": 27,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Augustine, Bishop of Hippo and Teacher of the Faith, 430",
+      "month": 8,
+      "day": 28,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "The Beheading of John the Baptist",
+      "month": 8,
+      "day": 29,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Charles Chapman Grafton, Bishop of Fond du Lac and Ecumenist, 1912",
+      "month": 8,
+      "day": 30,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Aidan, Abbot-Bishop of Lindisfarne, Missionary to Northumbria, 651",
+      "month": 8,
+      "day": 31,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "The Martyrs of Papua New Guinea, 1901 and 1942",
+      "month": 9,
+      "day": 2,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Birinus, Bishop of Dorchester and Evangelist to Wessex, 650",
+      "month": 9,
+      "day": 4,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Mother Teresa of Calcutta, Renewer of Society, 1997",
+      "month": 9,
+      "day": 5,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Allen Gardiner, Missionary and Founder of SAMS, 1851",
+      "month": 9,
+      "day": 6,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Hannah More, Renewer of Society, 1833",
+      "month": 9,
+      "day": 7,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Constance and Her Companions, Martyrs of Memphis, 1878",
+      "month": 9,
+      "day": 9,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Alexander Crummell, Priest and Missionary to Liberia, 1898",
+      "month": 9,
+      "day": 10,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John Henry Hobart, Bishop of New York and Reformer of the Church, 1830",
+      "month": 9,
+      "day": 12,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John Chrysostom, Bishop of Constantinople and Teacher of the Faith, 407",
+      "month": 9,
+      "day": 13,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Holy Cross Day",
+      "month": 9,
+      "day": 14,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Cyprian, Bishop of Carthage and Martyr, 258",
+      "month": 9,
+      "day": 15,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Ninian, Bishop of Galloway and Missionary to the Picts, 432",
+      "month": 9,
+      "day": 16,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Edward Bouverie Pusey, Priest and Teacher of the Faith, 1882",
+      "month": 9,
+      "day": 17,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Theodore of Tarsus, Archbishop of Canterbury, 690",
+      "month": 9,
+      "day": 19,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John Coleridge Patteson, Bishop of Melanesia and His Companions, Martyrs, 1871",
+      "month": 9,
+      "day": 20,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Matthew, Apostle and Evangelist",
+      "month": 9,
+      "day": 21,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Sergius, Monk and Reformer of the Church in Russia, 1392",
+      "month": 9,
+      "day": 25,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Lancelot Andrewes, Bishop of Winchester and Teacher of the Faith, 1626",
+      "month": 9,
+      "day": 26,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Wilson Carlile, Founder of the Church Army, 1942",
+      "month": 9,
+      "day": 27,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Holy Michael and All Angels",
+      "month": 9,
+      "day": 29,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Jerome, Monk of Bethlehem and Translator of the Bible, 420",
+      "month": 9,
+      "day": 30,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Remigius, Bishop of Reims and Missionary to the Franks, 533",
+      "month": 10,
+      "day": 1,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Francis of Assisi, Friar and Deacon, Reformer of the Church, 1226",
+      "month": 10,
+      "day": 4,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "William Tyndale, Priest, Translator of the Bible and Martyr, 1536",
+      "month": 10,
+      "day": 6,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Robert Grosseteste, Bishop of Lincoln, 1253",
+      "month": 10,
+      "day": 9,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Paulinus, Bishop of York and Missionary, 644",
+      "month": 10,
+      "day": 10,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Philip, Deacon and Evangelist",
+      "month": 10,
+      "day": 11,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Elizabeth Fry, Renewer of Society, 1845",
+      "month": 10,
+      "day": 12,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Edward the Confessor, King of England, 1066",
+      "month": 10,
+      "day": 13,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Samuel Isaac Joseph Schereschewsky, Bishop of Shanghai, 1906",
+      "month": 10,
+      "day": 14,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Teresa of \u00c1vila, Nun and Reformer of the Church, 1582",
+      "month": 10,
+      "day": 15,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Hugh Latimer and Nicholas Ridley, Bishops and Martyrs, 1555",
+      "month": 10,
+      "day": 16,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Ignatius, Bishop of Antioch and Martyr, ca. 115",
+      "month": 10,
+      "day": 17,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Luke the Evangelist and Companion of Paul",
+      "month": 10,
+      "day": 18,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Henry Martyn, Priest and Missionary to India and Persia, 1812",
+      "month": 10,
+      "day": 19,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "James of Jerusalem, Bishop and Martyr, Brother of our Lord",
+      "month": 10,
+      "day": 23,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Alfred the Great, King of the West Saxons and Reformer of the Church, 899",
+      "month": 10,
+      "day": 26,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Simon and Jude, Apostles",
+      "month": 10,
+      "day": 28,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "James Hannington, Bishop of Eastern Equatorial Africa and His Companions, Martyrs, 1885",
+      "month": 10,
+      "day": 29,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "All Saints' Day",
+      "month": 11,
+      "day": 1,
+      "rank": "Principal Feast",
+      "precedence": 1
+    },
+    {
+      "name": "Commemoration of the Faithful Departed",
+      "month": 11,
+      "day": 2,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Richard Hooker, Priest and Teacher of the Faith, 1600",
+      "month": 11,
+      "day": 3,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Elizabeth and Zechariah, Parents of John the Baptist",
+      "month": 11,
+      "day": 5,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "William Temple, Archbishop of Canterbury and Teacher of the Faith, 1944",
+      "month": 11,
+      "day": 6,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Willibrord, Archbishop of Utrecht and Missionary to Frisia, 739",
+      "month": 11,
+      "day": 7,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Leo the Great, Bishop of Rome and Teacher of the Faith, 461",
+      "month": 11,
+      "day": 10,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Remembrance Day (Canada)",
+      "month": 11,
+      "day": 11,
+      "rank": "National Day (Canada)",
+      "precedence": 5
+    },
+    {
+      "name": "Martin, Bishop of Tours, 397",
+      "month": 11,
+      "day": 11,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Charles Simeon, Priest and Evangelist, 1836",
+      "month": 11,
+      "day": 13,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Consecration of Samuel Seabury, First Bishop in North America, 1784",
+      "month": 11,
+      "day": 14,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Margaret, Queen of Scotland, Reformer of the Church and Renewer of Society, 1093",
+      "month": 11,
+      "day": 16,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Hugh, Bishop of Lincoln and Renewer of Society, 1200",
+      "month": 11,
+      "day": 17,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Elizabeth of Hungary, Renewer of Society, 1231",
+      "month": 11,
+      "day": 18,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Hilda, Abbess of Whitby, 680",
+      "month": 11,
+      "day": 19,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Edmund, King of East Anglia and Martyr, 870",
+      "month": 11,
+      "day": 20,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Cecilia, Martyr at Rome, c. 230",
+      "month": 11,
+      "day": 22,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Clement, Bishop of Rome and Martyr, c. 100",
+      "month": 11,
+      "day": 23,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Catherine of Alexandria, Martyr, c. 305",
+      "month": 11,
+      "day": 25,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Clive Staples Lewis, Teacher of the Faith, 1963",
+      "month": 11,
+      "day": 29,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Andrew the Apostle",
+      "month": 11,
+      "day": 30,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Nicholas Ferrar, Deacon and Founder of the Little Gidding Community, 1637",
+      "month": 12,
+      "day": 1,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Channing Moore Williams, Missionary Bishop in China and Japan, 1910",
+      "month": 12,
+      "day": 2,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John of Damascus, Priest and Teacher of the Faith, 760",
+      "month": 12,
+      "day": 4,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Clement of Alexandria, Priest and Teacher of the Faith, 210",
+      "month": 12,
+      "day": 5,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Nicholas, Bishop of Myra, c.326",
+      "month": 12,
+      "day": 6,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Ambrose, Bishop of Milan and Teacher of the Faith, 397",
+      "month": 12,
+      "day": 7,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Richard Baxter, Pastor and Teacher of the Faith, 1691",
+      "month": 12,
+      "day": 8,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "Lucy, Martyr at Syracuse, 304",
+      "month": 12,
+      "day": 13,
+      "rank": "Commemoration (Ecumenical)",
+      "precedence": 8
+    },
+    {
+      "name": "Thomas the Apostle",
+      "month": 12,
+      "day": 21,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "The Nativity of our Lord Jesus Christ: Christmas Day",
+      "month": 12,
+      "day": 25,
+      "rank": "Principal Feast",
+      "precedence": 1
+    },
+    {
+      "name": "Stephen, Deacon and Martyr",
+      "month": 12,
+      "day": 26,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "John, Apostle and Evangelist",
+      "month": 12,
+      "day": 27,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "The Holy Innocents",
+      "month": 12,
+      "day": 28,
+      "rank": "Holy Day",
+      "precedence": 3
+    },
+    {
+      "name": "Thomas Becket, Archbishop of Canterbury, Martyr, 1170",
+      "month": 12,
+      "day": 29,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    },
+    {
+      "name": "John Wyclif, Priest and Translator of the Bible into English, 1384",
+      "month": 12,
+      "day": 31,
+      "rank": "Commemoration (Anglican)",
+      "precedence": 8
+    }
+  ],
+  "temporale": [
+    {
+      "name": "The Second to Last Sunday of Epiphany: World Mission Sunday, or Sexagesima",
+      "days_after_easter": -56,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Last Sunday of Epiphany: Transfiguration, or Quinquagesima",
+      "days_after_easter": -49,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "Ash Wednesday",
+      "days_after_easter": -46,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "The First Sunday in Lent",
+      "days_after_easter": -42,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "Ember Day (Spring Wednesday)",
+      "days_after_easter": -39,
+      "rank": "Ember Day",
+      "precedence": 5
+    },
+    {
+      "name": "Ember Day (Spring Friday)",
+      "days_after_easter": -37,
+      "rank": "Ember Day",
+      "precedence": 5
+    },
+    {
+      "name": "Ember Day (Spring Saturday)",
+      "days_after_easter": -36,
+      "rank": "Ember Day",
+      "precedence": 5
+    },
+    {
+      "name": "The Second Sunday in Lent",
+      "days_after_easter": -35,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Third Sunday in Lent",
+      "days_after_easter": -28,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Fourth Sunday in Lent",
+      "days_after_easter": -21,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Fifth Sunday in Lent: Passion Sunday",
+      "days_after_easter": -14,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "Palm Sunday",
+      "days_after_easter": -7,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "Monday of Holy Week",
+      "days_after_easter": -6,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Tuesday of Holy Week",
+      "days_after_easter": -5,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Wednesday of Holy Week",
+      "days_after_easter": -4,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Maundy Thursday",
+      "days_after_easter": -3,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Good Friday",
+      "days_after_easter": -2,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Holy Saturday",
+      "days_after_easter": -1,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Easter Day",
+      "days_after_easter": 0,
+      "rank": "Principal Feast",
+      "precedence": 1
+    },
+    {
+      "name": "Monday of Easter Week",
+      "days_after_easter": 1,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Tuesday of Easter Week",
+      "days_after_easter": 2,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Wednesday of Easter Week",
+      "days_after_easter": 3,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Thursday of Easter Week",
+      "days_after_easter": 4,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Friday of Easter Week",
+      "days_after_easter": 5,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "Saturday of Easter Week",
+      "days_after_easter": 6,
+      "rank": "Privileged Observance",
+      "precedence": 1
+    },
+    {
+      "name": "The Second Sunday of Easter",
+      "days_after_easter": 7,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Third Sunday of Easter",
+      "days_after_easter": 14,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Fourth Sunday of Easter: Good Shepherd",
+      "days_after_easter": 21,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Fifth Sunday of Easter",
+      "days_after_easter": 28,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Sixth Sunday of Easter: Rogation",
+      "days_after_easter": 35,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "Rogation Day (Monday)",
+      "days_after_easter": 36,
+      "rank": "Rogation Day",
+      "precedence": 5
+    },
+    {
+      "name": "Rogation Day (Tuesday)",
+      "days_after_easter": 37,
+      "rank": "Rogation Day",
+      "precedence": 5
+    },
+    {
+      "name": "Rogation Day (Wednesday)",
+      "days_after_easter": 38,
+      "rank": "Rogation Day",
+      "precedence": 5
+    },
+    {
+      "name": "Ascension Day",
+      "days_after_easter": 39,
+      "rank": "Principal Feast",
+      "precedence": 1
+    },
+    {
+      "name": "The Sunday after the Ascension",
+      "days_after_easter": 42,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Day of Pentecost: Whitsunday",
+      "days_after_easter": 49,
+      "rank": "Principal Feast",
+      "precedence": 1
+    },
+    {
+      "name": "Ember Day (Summer Wednesday)",
+      "days_after_easter": 52,
+      "rank": "Ember Day",
+      "precedence": 5
+    },
+    {
+      "name": "Ember Day (Summer Friday)",
+      "days_after_easter": 54,
+      "rank": "Ember Day",
+      "precedence": 5
+    },
+    {
+      "name": "Ember Day (Summer Saturday)",
+      "days_after_easter": 55,
+      "rank": "Ember Day",
+      "precedence": 5
+    },
+    {
+      "name": "Trinity Sunday",
+      "days_after_easter": 56,
+      "rank": "Principal Feast",
+      "precedence": 1
+    },
+    {
+      "name": "The Second Sunday after Pentecost, or the First Sunday after Trinity",
+      "days_after_easter": 63,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Third Sunday after Pentecost, or the Second Sunday after Trinity",
+      "days_after_easter": 70,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Fourth Sunday after Pentecost, or the Third Sunday after Trinity",
+      "days_after_easter": 77,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Fifth Sunday after Pentecost, or the Fourth Sunday after Trinity",
+      "days_after_easter": 84,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Sixth Sunday after Pentecost, or the Fifth Sunday after Trinity",
+      "days_after_easter": 91,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Seventh Sunday after Pentecost, or the Sixth Sunday after Trinity",
+      "days_after_easter": 98,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Eighth Sunday after Pentecost, or the Seventh Sunday after Trinity",
+      "days_after_easter": 105,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Ninth Sunday after Pentecost, or the Eighth Sunday after Trinity",
+      "days_after_easter": 112,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Tenth Sunday after Pentecost, or the Ninth Sunday after Trinity",
+      "days_after_easter": 119,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Eleventh Sunday after Pentecost, or the Tenth Sunday after Trinity",
+      "days_after_easter": 126,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Twelfth Sunday after Pentecost, or the Eleventh Sunday after Trinity",
+      "days_after_easter": 133,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Thirteenth Sunday after Pentecost, or the Twelfth Sunday after Trinity",
+      "days_after_easter": 140,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Fourteenth Sunday after Pentecost, or the Thirteenth Sunday after Trinity",
+      "days_after_easter": 147,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Fifteenth Sunday after Pentecost, or the Fourteenth Sunday after Trinity",
+      "days_after_easter": 154,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Sixteenth Sunday after Pentecost, or the Fifteenth Sunday after Trinity",
+      "days_after_easter": 161,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Seventeenth Sunday after Pentecost, or the Sixteenth Sunday after Trinity",
+      "days_after_easter": 168,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Eighteenth Sunday after Pentecost, or the Seventeenth Sunday after Trinity",
+      "days_after_easter": 175,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Nineteenth Sunday after Pentecost, or the Eighteenth Sunday after Trinity",
+      "days_after_easter": 182,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Twentieth Sunday after Pentecost, or the Nineteenth Sunday after Trinity",
+      "days_after_easter": 189,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Twenty-first Sunday after Pentecost, or the Twentieth Sunday after Trinity",
+      "days_after_easter": 196,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Twenty-second Sunday after Pentecost, or the Twenty-first Sunday after Trinity",
+      "days_after_easter": 203,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Twenty-third Sunday after Pentecost, or the Twenty-second Sunday after Trinity",
+      "days_after_easter": 210,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Twenty-fourth Sunday after Pentecost, or the Twenty-third Sunday after Trinity",
+      "days_after_easter": 217,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Twenty-fifth Sunday after Pentecost, or the Twenty-fourth Sunday after Trinity",
+      "days_after_easter": 224,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Twenty-sixth Sunday after Pentecost, or the Twenty-fifth Sunday after Trinity",
+      "days_after_easter": 231,
+      "rank": "Sunday",
+      "precedence": 2
+    },
+    {
+      "name": "The Twenty-seventh Sunday after Pentecost, or the Twenty-sixth Sunday after Trinity",
+      "days_after_easter": 238,
+      "rank": "Sunday",
+      "precedence": 2
+    }
+  ]
+}
