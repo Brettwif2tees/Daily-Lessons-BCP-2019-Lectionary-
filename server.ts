@@ -4,12 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {
-  CollectionName,
+  type CollectionName,
   formatIsoDate,
   getCollectionEntries,
   resolveDayForDate,
-} from './src/lib/lectionary';
-import { parseCitation, VerseSegment } from './src/lib/scriptureParser';
+} from './src/lib/lectionary.ts';
+import { parseCitation, type VerseSegment } from './src/lib/scriptureParser.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;

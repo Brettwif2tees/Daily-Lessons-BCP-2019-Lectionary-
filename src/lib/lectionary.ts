@@ -1,7 +1,7 @@
-import dailyData from '../data/lectionary2019/daily.json';
-import holyDaysData from '../data/lectionary2019/holy-days.json';
-import commemorationsData from '../data/lectionary2019/commemorations.json';
-import { classifyBook, LessonType, normalizeCitationString } from './scriptureParser';
+import dailyData from '../data/lectionary2019/daily.json' with { type: 'json' };
+import holyDaysData from '../data/lectionary2019/holy-days.json' with { type: 'json' };
+import commemorationsData from '../data/lectionary2019/commemorations.json' with { type: 'json' };
+import { classifyBook, type LessonType, normalizeCitationString } from './scriptureParser.ts';
 
 export interface Raw2019Day {
   month: number;
