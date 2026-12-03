@@ -30,7 +30,7 @@ interface DayReadingsViewProps {
   showVerseNumbers: boolean;
 }
 
-type TypeFilter = 'all' | LessonType;
+type TypeFilter = LessonType;
 
 const TYPE_ORDER: { key: LessonType; label: string; shortLabel: string }[] = [
   { key: 'apocrypha', label: 'Apocrypha', shortLabel: 'Apocrypha' },
@@ -83,7 +83,7 @@ export function DayReadingsView({
   const [dayError, setDayError] = useState<string | null>(null);
 
   const [useCalendarCycle, setUseCalendarCycle] = useState(false);
-  const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
+  const [typeFilter, setTypeFilter] = useState<TypeFilter | null>(null);
   const [useAbbreviated, setUseAbbreviated] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -203,10 +203,17 @@ export function DayReadingsView({
     return TYPE_ORDER.flatMap((t) => activeGroups[t.key].map((l) => l.citation));
   }, [activeGroups]);
 
+  const firstSectionKey = useMemo<TypeFilter | null>(() => {
+    if (!activeGroups) return null;
+    return TYPE_ORDER.find((t) => activeGroups[t.key].length > 0)?.key ?? null;
+  }, [activeGroups]);
+
+  const currentTypeFilter: TypeFilter | null = typeFilter ?? firstSectionKey;
+
   useEffect(() => {
-    if (!activeGroups || typeFilter === 'all') return;
+    if (!activeGroups || typeFilter === null) return;
     if (activeGroups[typeFilter].length === 0) {
-      setTypeFilter('all');
+      setTypeFilter(null);
     }
   }, [activeGroups, typeFilter]);
 
@@ -251,9 +258,9 @@ export function DayReadingsView({
   const visibleSections = useMemo(() => {
     if (!activeGroups) return [];
     const nonEmpty = TYPE_ORDER.filter((t) => activeGroups[t.key].length > 0);
-    if (typeFilter === 'all') return nonEmpty;
-    return nonEmpty.filter((t) => t.key === typeFilter);
-  }, [activeGroups, typeFilter]);
+    if (!currentTypeFilter) return nonEmpty;
+    return nonEmpty.filter((t) => t.key === currentTypeFilter);
+  }, [activeGroups, currentTypeFilter]);
 
   const handleCopyCitations = async () => {
     if (!activeContext || !activeGroups) return;
@@ -327,39 +334,47 @@ export function DayReadingsView({
           {activeContext.metaLine}
         </p>
 
-        <h1 className="font-editorial text-[1.875rem] sm:text-4xl lg:text-[3rem] font-semibold tracking-tight leading-[1.15] text-[#2c2117] dark:text-stone-100 text-balance max-w-4xl">
-          {activeContext.title}
-        </h1>
+        {!browsedEntry ? (
+          <div className="flex items-center gap-2.5 sm:gap-4">
+            <button
+              type="button"
+              onClick={() => onSelectDate(shiftIsoDate(selectedDate, -1))}
+              aria-label="Previous day"
+              title="Previous day"
+              className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 inline-flex items-center justify-center rounded-md border border-[#d8c9a8] dark:border-stone-800 text-[#3f3021] dark:text-stone-300 hover:bg-[#e8dcc0]/70 dark:hover:bg-stone-800 transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+            <h1 className="font-editorial text-[1.875rem] sm:text-4xl lg:text-[3rem] font-semibold tracking-tight leading-[1.15] text-[#2c2117] dark:text-stone-100 text-balance max-w-4xl min-w-0">
+              {activeContext.title}
+            </h1>
+            <button
+              type="button"
+              onClick={() => onSelectDate(shiftIsoDate(selectedDate, 1))}
+              aria-label="Next day"
+              title="Next day"
+              className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 inline-flex items-center justify-center rounded-md border border-[#d8c9a8] dark:border-stone-800 text-[#3f3021] dark:text-stone-300 hover:bg-[#e8dcc0]/70 dark:hover:bg-stone-800 transition-colors"
+            >
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+          </div>
+        ) : (
+          <h1 className="font-editorial text-[1.875rem] sm:text-4xl lg:text-[3rem] font-semibold tracking-tight leading-[1.15] text-[#2c2117] dark:text-stone-100 text-balance max-w-4xl">
+            {activeContext.title}
+          </h1>
+        )}
 
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-xs sm:text-sm text-[#5e4c3a] dark:text-stone-400">
           {!browsedEntry ? (
-            <div className="inline-flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => onSelectDate(shiftIsoDate(selectedDate, -1))}
-                aria-label="Previous day"
-                title="Previous day"
-                className="w-9 h-9 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-md border border-[#d8c9a8] dark:border-stone-800 text-[#3f3021] dark:text-stone-300 hover:bg-[#e8dcc0]/70 dark:hover:bg-stone-800 transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <span className="tabular-nums font-medium text-[#3f3021] dark:text-stone-300 px-1">
+            <div className="inline-flex flex-wrap items-center gap-2 pl-[2.875rem] sm:pl-[3.5rem]">
+              <span className="tabular-nums font-medium text-[#3f3021] dark:text-stone-300">
                 {activeContext.dateLine}
               </span>
-              <button
-                type="button"
-                onClick={() => onSelectDate(shiftIsoDate(selectedDate, 1))}
-                aria-label="Next day"
-                title="Next day"
-                className="w-9 h-9 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-md border border-[#d8c9a8] dark:border-stone-800 text-[#3f3021] dark:text-stone-300 hover:bg-[#e8dcc0]/70 dark:hover:bg-stone-800 transition-colors"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
               {!isToday && (
                 <button
                   type="button"
                   onClick={() => onSelectDate(getTodayIso())}
-                  className="ml-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] text-xs font-medium rounded-md border border-[#d8c9a8] dark:border-stone-800 text-[#8c2f10] dark:text-[#e07a5f] hover:bg-[#e8dcc0]/70 dark:hover:bg-stone-800 transition-colors whitespace-nowrap"
+                  className="px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] text-xs font-medium rounded-md border border-[#d8c9a8] dark:border-stone-800 text-[#8c2f10] dark:text-[#e07a5f] hover:bg-[#e8dcc0]/70 dark:hover:bg-stone-800 transition-colors whitespace-nowrap"
                 >
                   Today
                 </button>
@@ -416,7 +431,7 @@ export function DayReadingsView({
           {TYPE_ORDER.map((t) => {
             const count = activeGroups[t.key].length;
             if (count === 0) return null;
-            const active = typeFilter === t.key;
+            const active = currentTypeFilter === t.key;
             const sectionDone = activeGroups[t.key].every((_, idx) =>
               Boolean(readMap[getLessonReadKey(t.key, idx)])
             );
@@ -454,45 +469,6 @@ export function DayReadingsView({
               </button>
             );
           })}
-
-          {(() => {
-            const nonEmpty = TYPE_ORDER.filter((t) => activeGroups[t.key].length > 0);
-            const allDone =
-              nonEmpty.length > 0 &&
-              nonEmpty.every((t) =>
-                activeGroups[t.key].every((_, idx) => Boolean(readMap[getLessonReadKey(t.key, idx)]))
-              );
-
-            return (
-              <button
-                type="button"
-                role="tab"
-                aria-selected={typeFilter === 'all'}
-                onClick={() => setTypeFilter('all')}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[36px] sm:py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                  typeFilter === 'all'
-                    ? 'bg-[#faf4e4] dark:bg-[#1c1917] text-[#2c2117] dark:text-stone-100 shadow-xs'
-                    : 'text-[#5e4c3a] dark:text-stone-400 hover:text-[#2c2117] dark:hover:text-stone-100'
-                }`}
-              >
-                <span>All Lessons ({allCitations.length})</span>
-                <SectionIcon
-                  type="all"
-                  className={`w-[22px] h-[22px] shrink-0 ${
-                    typeFilter === 'all' ? 'text-[#8c2f10] dark:text-[#e07a5f]' : 'opacity-75'
-                  }`}
-                />
-                {allDone && (
-                  <span
-                    className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border-[1.5px] border-current bg-current/10 opacity-60 shrink-0"
-                    aria-label="All lessons read"
-                  >
-                    <Check className="w-2.5 h-2.5" strokeWidth={4.5} aria-hidden="true" />
-                  </span>
-                )}
-              </button>
-            );
-          })()}
         </div>
 
         {activeContext.hasAbbreviated && (
@@ -591,8 +567,8 @@ export function DayReadingsView({
                       <a
                         href={`#section-${t.key}`}
                         onClick={() => {
-                          if (typeFilter !== 'all' && typeFilter !== t.key) {
-                            setTypeFilter('all');
+                          if (currentTypeFilter !== t.key) {
+                            setTypeFilter(t.key);
                           }
                         }}
                         className="inline-flex items-center gap-1.5 hover:text-[#8c2f10] dark:hover:text-[#e07a5f] transition-colors"

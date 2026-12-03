@@ -35,21 +35,13 @@
 
 .scripture-dropcap::first-letter {
   font-family: var(--font-serif);
-  font-size: 2.75rem;
+  font-size: 3.35em;
   font-weight: 600;
-  line-height: 0.85;
+  line-height: 0.82;
   float: left;
-  margin-right: 0.55rem;
-  margin-top: 0.2rem;
+  margin-right: 0.18em;
+  margin-top: 0.09em;
   color: #8c2f10;
-}
-
-@media (min-width: 640px) {
-  .scripture-dropcap::first-letter {
-    font-size: 3.25rem;
-    margin-right: 0.65rem;
-    margin-top: 0.25rem;
-  }
 }
 
 html.dark .scripture-dropcap::first-letter {

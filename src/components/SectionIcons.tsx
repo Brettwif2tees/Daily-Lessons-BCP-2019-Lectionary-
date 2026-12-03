@@ -17,19 +17,19 @@ export function ApocryphaIcon({ className = 'w-5 h-5' }: IconProps) {
     >
       {/* Draped headcloth & bearded head in profile */}
       <path
-        d="M5.2 11.8c0-4 1.3-7.5 3.8-7.5 1.9 0 3.2 1.3 3.2 3.2 0 .9-.3 1.7-.9 2.3l-.9 1.7c-.35.65-1.25.65-1.6 0l-.6-1.1"
+        d="M5.2 12.2c0-4.2 1.3-7.9 3.9-7.9 1.3 0 2.3.7 2.8 1.9l.9 1.6c.18.28.02.62-.32.68l-.48.08.28.65-.32.42.26.45c-.12.9-.58 1.62-1.22 1.95-.55.28-1.28.18-1.78-.28l-.7-.85"
         fill="currentColor"
         fillOpacity="0.14"
         stroke="currentColor"
-        strokeWidth="1.1"
+        strokeWidth="1.05"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Headband across brow */}
+      {/* Headband, headcloth framing & subtle eye */}
       <path
-        d="M6.4 6.6h5.5"
+        d="M6.3 6.4h5.5M8.5 6.5c-.25 1.3-.3 2.6-.15 3.9M10.4 7.5h.85M10.8 8.2h.35"
         stroke="currentColor"
-        strokeWidth="1.05"
+        strokeWidth="0.95"
         strokeLinecap="round"
       />
       {/* Robed torso & outstretched arm holding quill */}

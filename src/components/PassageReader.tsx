@@ -45,27 +45,13 @@ export function PassageReader({
   return (
     <article className="space-y-4">
       <header className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d8c9a8]/90 dark:border-stone-800/80">
-        <div className="flex flex-wrap items-baseline gap-2.5">
-          <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[#2c2117] dark:text-stone-100">
-            {lesson.citation}
-          </h3>
-          <span className="text-xs text-[#6f5c49] dark:text-stone-400">
-            {lesson.bookName}
-            {lesson.isAbbreviated && lesson.fullCitation
-              ? ` · Shortened from ${lesson.fullCitation}`
-              : ''}
-          </span>
-        </div>
+        <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[#2c2117] dark:text-stone-100">
+          {lesson.citation}
+        </h3>
         <span className="text-xs font-medium text-[#6f5c49] dark:text-stone-400 tabular-nums">
           {passage?.translation ?? (lesson.isApocrypha ? 'NRSVUE' : 'CSB')}
         </span>
       </header>
-
-      {passage?.translationNote && (
-        <p className="text-xs text-[#6f5c49] dark:text-stone-400 italic">
-          {passage.translationNote}
-        </p>
-      )}
 
       {loading && (
         <div className="space-y-3 py-3" aria-busy="true" aria-label={`Loading ${lesson.citation}`}>
@@ -121,7 +107,7 @@ export function PassageReader({
                         <sup
                           className={`font-ui text-[0.68em] font-semibold text-[#8c2f10] dark:text-[#e07a5f] select-none tabular-nums ${
                             dropCapParts
-                              ? 'float-left mr-1 mt-[0.25rem] sm:mt-[0.3rem] leading-none'
+                              ? 'float-left mr-1 mt-[0.45em] leading-none'
                               : 'mr-1'
                           }`}
                         >
@@ -132,11 +118,11 @@ export function PassageReader({
                       const firstLineContent = dropCapParts ? (
                         <>
                           {dropCapParts.prefix && (
-                            <span className="float-left mr-0.5 mt-[0.2rem] sm:mt-[0.25rem] font-semibold leading-none text-[#8c2f10] dark:text-[#e07a5f]">
+                            <span className="float-left mr-0.5 mt-[0.3em] font-semibold leading-none text-[#8c2f10] dark:text-[#e07a5f]">
                               {dropCapParts.prefix}
                             </span>
                           )}
-                          <span className="font-editorial float-left text-[2.75rem] sm:text-[3.25rem] font-semibold leading-[0.85] mr-[0.55rem] sm:mr-[0.65rem] mt-[0.2rem] sm:mt-[0.25rem] text-[#8c2f10] dark:text-[#e07a5f]">
+                          <span className="font-editorial float-left text-[3.35em] font-semibold leading-[0.82] mr-[0.18em] mt-[0.09em] text-[#8c2f10] dark:text-[#e07a5f]">
                             {dropCapParts.letter}
                           </span>
                           {dropCapParts.rest}

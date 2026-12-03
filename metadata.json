@@ -1,6 +1,6 @@
 {
   "name": "Daily Lessons",
-  "description": "All daily Scripture lessons from the 2019 Book of Common Prayer Lectionary (excluding the Psalms), combined and arranged by type in the Christian Standard Bible (CSB).",
+  "description": "All daily Scripture lessons from the 2019 Book of Common Prayer Lectionary (excluding the Psalms), combined and arranged by type in the Christian Standard Bible (CSB) and the New Revised Standard Version Updated Eddition (NRSVUE).",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
