@@ -3,6 +3,7 @@
 	"appName": "Daily Lessons",
 	"webDir": "dist",
 	"android": {
-		"backgroundColor": "#f4ecd8"
+		"backgroundColor": "#f4ecd8",
+		"adjustMarginsForEdgeToEdge": "force"
 	}
 }

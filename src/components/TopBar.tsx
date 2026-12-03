@@ -142,7 +142,7 @@ export function TopBar({
   const themeActionLabel = `Theme: ${currentTheme.shortLabel}. Switch to ${currentTheme.nextLabel} theme.`;
 
   return (
-    <header className="md:sticky md:top-0 z-30 border-b border-[#d8c9a8] dark:border-stone-800 bg-[#f4ecd8]/95 dark:bg-[#141210]/95 backdrop-blur-sm">
+    <header className="md:sticky md:top-0 z-30 border-b border-[#d8c9a8] dark:border-stone-800 bg-[#f4ecd8]/95 dark:bg-[#141210]/95 backdrop-blur-sm pt-[env(safe-area-inset-top)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-3 md:gap-8">
         {/* Brand wordmark with Scroll icon */}
         <button

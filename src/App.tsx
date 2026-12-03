@@ -6,6 +6,14 @@ import { LectionaryBrowser } from './components/LectionaryBrowser';
 import { LectionaryCalendar } from './components/LectionaryCalendar';
 import { AboutView } from './components/AboutView';
 
+declare global {
+  interface Window {
+    DailyLessonsNative?: {
+      setDarkMode: (isDark: boolean) => void;
+    };
+  }
+}
+
 function getTodayIso(): string {
   const now = new Date();
   const y = now.getFullYear();
@@ -69,6 +77,7 @@ export default function App() {
       if (themeMeta) {
         themeMeta.setAttribute('content', isDark ? '#141210' : '#f4ecd8');
       }
+      window.DailyLessonsNative?.setDarkMode(isDark);
     };
 
     applyTheme();
@@ -147,7 +156,7 @@ export default function App() {
         )}
       </div>
 
-      <footer className="mt-12 md:mt-16 border-t border-[#d8c9a8] dark:border-stone-800 py-8">
+      <footer className="mt-12 md:mt-16 border-t border-[#d8c9a8] dark:border-stone-800 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#6f5c49] dark:text-stone-400">
           <div>
             Daily Lessons · 2019 Book of Common Prayer Daily Office Lectionary (Psalms omitted)
