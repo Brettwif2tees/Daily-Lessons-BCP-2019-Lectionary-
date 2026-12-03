@@ -33,19 +33,19 @@ jobs:
 
       - name: Ensure writable Android SDK directory
         run: |
-          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          if [ -n "$SDK_DIR" ] && [ -d "$SDK_DIR" ]; then
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ -d "$SDK_DIR" ]; then
             sudo chown -R "$(id -u):$(id -g)" "$SDK_DIR" || true
+            echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+            echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
           fi
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
           accept-android-sdk-licenses: 'true'
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+          log-accepted-android-sdk-licenses: 'false'
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Set up Gradle cache
         uses: gradle/actions/setup-gradle@v4
@@ -65,7 +65,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Prepare APK for download
         run: |
@@ -81,7 +81,7 @@ jobs:
 
       - name: Publish APK to GitHub Releases
         if: github.event_name != 'pull_request'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest-apk' }}
           name: ${{ startsWith(github.ref, 'refs/tags/') && format('Daily Lessons {0}', github.ref_name) || 'Daily Lessons (Latest Android APK)' }}
@@ -89,4 +89,4 @@ jobs:
             Download **Daily-Lessons.apk** below and tap the file on your Android device to install.
             Everything runs 100% offline with the 2019 BCP Daily Office Lectionary (CSB & NRSVUE Apocrypha).
           files: release/Daily-Lessons.apk
-          make_latest: true
+          make_latest: 'true'
