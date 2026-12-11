@@ -412,3 +412,26 @@ export function SectionIcon({
     </span>
   );
 }
+
+/** Sharp, curved calligraphic checkmark tick for read state badges */
+export function CurvedTick({
+  className = 'w-2.5 h-2.5',
+}: {
+  className?: string;
+  strokeWidth?: number;
+}) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M1.7 8.6 C3.6 10.1, 5.0 11.8, 6.4 13.8 C8.8 9.3, 11.5 5.7, 14.5 2.3 C9.5 4.2, 7.1 7.0, 6.1 9.7 C4.7 8.9, 3.3 8.6, 1.7 8.6 Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}

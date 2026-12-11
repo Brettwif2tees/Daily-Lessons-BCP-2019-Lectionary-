@@ -59,10 +59,25 @@ export interface MonthCalendarResponse {
   days: ResolvedDayResponse[];
 }
 
+export interface VerseLine {
+  text: string;
+  indent?: number;
+  right?: boolean;
+}
+
+export interface VersePart {
+  kind: 'prose' | 'poetry' | 'list';
+  newBlock?: boolean;
+  extraSpace?: boolean;
+  indent?: number;
+  lines: VerseLine[];
+}
+
 export interface CleanVerse {
   chapter: number;
   verse: number;
   lines: string[];
+  parts: VersePart[];
 }
 
 export interface PassageSegmentResult {

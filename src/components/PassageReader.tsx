@@ -1,6 +1,6 @@
 import React from 'react';
-import { Check } from 'lucide-react';
-import { CombinedLesson, ScripturePassageResponse, TextSize } from '../types';
+import { CombinedLesson, ScripturePassageResponse, TextSize, VersePart } from '../types';
+import { CurvedTick } from './SectionIcons';
 
 interface PassageReaderProps {
   lesson: CombinedLesson;
@@ -83,6 +83,150 @@ export function PassageReader({
             {passage.segments.map((segment, segIdx) => {
               const enableDropCap = segIdx === 0 && !segment.isOptional;
 
+              type ProseItem = {
+                key: string;
+                verseNum: number | null;
+                text: string;
+                isDropCap: boolean;
+                right?: boolean;
+              };
+              type LineItem = {
+                key: string;
+                verseNum: number | null;
+                text: string;
+                indent?: number;
+                right?: boolean;
+                isDropCap: boolean;
+              };
+              type DisplayBlock =
+                | {
+                    kind: 'prose';
+                    extraSpace: boolean;
+                    indent?: number;
+                    items: ProseItem[];
+                  }
+                | {
+                    kind: 'poetry' | 'list';
+                    extraSpace: boolean;
+                    lines: LineItem[];
+                  };
+
+              const blocks: DisplayBlock[] = [];
+              let dropCapAvailable = enableDropCap;
+
+              for (const v of segment.verses) {
+                const parts: VersePart[] =
+                  v.parts && v.parts.length > 0
+                    ? v.parts
+                    : [
+                        {
+                          kind: v.lines.length > 1 ? 'poetry' : 'prose',
+                          lines: v.lines.map((text) => ({ text })),
+                        },
+                      ];
+
+                parts.forEach((part, partIdx) => {
+                  const lastBlock = blocks[blocks.length - 1];
+                  const showVerseNumHere = partIdx === 0;
+
+                  if (part.kind === 'prose') {
+                    const partIndent = part.indent;
+                    const shouldStartNew =
+                      !lastBlock ||
+                      lastBlock.kind !== 'prose' ||
+                      Boolean(part.newBlock) ||
+                      lastBlock.indent !== partIndent;
+
+                    let targetBlock: Extract<DisplayBlock, { kind: 'prose' }>;
+                    if (shouldStartNew) {
+                      targetBlock = {
+                        kind: 'prose',
+                        extraSpace: Boolean(part.extraSpace),
+                        indent: partIndent,
+                        items: [],
+                      };
+                      blocks.push(targetBlock);
+                    } else {
+                      targetBlock = lastBlock as Extract<DisplayBlock, { kind: 'prose' }>;
+                    }
+
+                    part.lines.forEach((line, lineIdx) => {
+                      const isDropCap = dropCapAvailable;
+                      if (dropCapAvailable) dropCapAvailable = false;
+                      targetBlock.items.push({
+                        key: `${v.chapter}:${v.verse}:${partIdx}:${lineIdx}`,
+                        verseNum: showVerseNumHere && lineIdx === 0 ? v.verse : null,
+                        text: line.text,
+                        isDropCap,
+                        right: line.right,
+                      });
+                    });
+                  } else {
+                    const shouldStartNew =
+                      !lastBlock ||
+                      lastBlock.kind !== part.kind ||
+                      (part.kind === 'poetry' && Boolean(part.newBlock)) ||
+                      (part.kind === 'list' && Boolean(part.extraSpace));
+
+                    let targetBlock: Extract<DisplayBlock, { kind: 'poetry' | 'list' }>;
+                    if (shouldStartNew) {
+                      targetBlock = {
+                        kind: part.kind,
+                        extraSpace: Boolean(part.extraSpace),
+                        lines: [],
+                      };
+                      blocks.push(targetBlock);
+                    } else {
+                      targetBlock = lastBlock as Extract<DisplayBlock, { kind: 'poetry' | 'list' }>;
+                    }
+
+                    part.lines.forEach((line, lineIdx) => {
+                      const isDropCap = dropCapAvailable;
+                      if (dropCapAvailable) dropCapAvailable = false;
+                      targetBlock.lines.push({
+                        key: `${v.chapter}:${v.verse}:${partIdx}:${lineIdx}`,
+                        verseNum: showVerseNumHere && lineIdx === 0 ? v.verse : null,
+                        text: line.text,
+                        indent: line.indent,
+                        right: line.right,
+                        isDropCap,
+                      });
+                    });
+                  }
+                });
+              }
+
+              const renderDropCapOrText = (text: string, isDropCap: boolean) => {
+                const dropCapParts = isDropCap ? splitDropCap(text) : null;
+                if (!dropCapParts) return text;
+                return (
+                  <>
+                    {dropCapParts.prefix && (
+                      <span className="float-left mr-0.5 mt-[0.3em] font-semibold leading-none text-[#8c2f10] dark:text-[#e07a5f]">
+                        {dropCapParts.prefix}
+                      </span>
+                    )}
+                    <span className="font-editorial float-left text-[3.35em] font-semibold leading-[0.82] mr-[0.18em] mt-[0.09em] text-[#8c2f10] dark:text-[#e07a5f]">
+                      {dropCapParts.letter}
+                    </span>
+                    {dropCapParts.rest}
+                  </>
+                );
+              };
+
+              const renderVerseSup = (verseNum: number | null, hasDropCap: boolean) => {
+                if (!showVerseNumbers || verseNum === null) return null;
+                return (
+                  <sup
+                    className={`font-ui text-[0.68em] font-semibold text-[#8c2f10] dark:text-[#e07a5f] select-none tabular-nums ${
+                      hasDropCap ? 'float-left mr-1 mt-[0.45em] leading-none' : 'mr-1'
+                    }`}
+                  >
+                    {verseNum}
+                  </sup>
+                );
+              };
+
               return (
                 <div key={`${segment.label}-${segIdx}`} className="space-y-3">
                   {(passage.segments.length > 1 || segment.isOptional) && (
@@ -92,67 +236,92 @@ export function PassageReader({
                     </div>
                   )}
 
-                  <div
-                    className={`font-editorial ${sizeClass} text-[#2c2117] dark:text-stone-200 max-w-prose space-y-2 ${
-                      enableDropCap ? 'flow-root' : ''
-                    }`}
-                  >
-                    {segment.verses.map((v, vIdx) => {
-                      const hasMultipleLines = v.lines.length > 1;
-                      const isDropCapVerse = enableDropCap && vIdx === 0;
-                      const dropCapParts =
-                        isDropCapVerse && v.lines[0] ? splitDropCap(v.lines[0]) : null;
+                  <div className={`font-editorial ${sizeClass} text-[#2c2117] dark:text-stone-200 max-w-prose`}>
+                    {blocks.map((block, bIdx) => {
+                      const prevBlock = bIdx > 0 ? blocks[bIdx - 1] : null;
+                      const topGapClass =
+                        bIdx === 0
+                          ? ''
+                          : block.extraSpace
+                          ? 'mt-5'
+                          : prevBlock && prevBlock.kind !== block.kind
+                          ? 'mt-4'
+                          : 'mt-3.5';
 
-                      const verseSup = showVerseNumbers ? (
-                        <sup
-                          className={`font-ui text-[0.68em] font-semibold text-[#8c2f10] dark:text-[#e07a5f] select-none tabular-nums ${
-                            dropCapParts
-                              ? 'float-left mr-1 mt-[0.45em] leading-none'
-                              : 'mr-1'
-                          }`}
-                        >
-                          {v.verse}
-                        </sup>
-                      ) : null;
-
-                      const firstLineContent = dropCapParts ? (
-                        <>
-                          {dropCapParts.prefix && (
-                            <span className="float-left mr-0.5 mt-[0.3em] font-semibold leading-none text-[#8c2f10] dark:text-[#e07a5f]">
-                              {dropCapParts.prefix}
-                            </span>
-                          )}
-                          <span className="font-editorial float-left text-[3.35em] font-semibold leading-[0.82] mr-[0.18em] mt-[0.09em] text-[#8c2f10] dark:text-[#e07a5f]">
-                            {dropCapParts.letter}
-                          </span>
-                          {dropCapParts.rest}
-                        </>
-                      ) : (
-                        v.lines[0]
-                      );
-
-                      if (hasMultipleLines) {
+                      if (block.kind === 'prose') {
+                        const hasDropCap = block.items.some((item) => item.isDropCap);
+                        const allRight = block.items.every((item) => item.right);
                         return (
-                          <span
-                            key={`${v.chapter}:${v.verse}`}
-                            className={`block my-1.5 ${dropCapParts ? 'flow-root' : ''}`}
+                          <p
+                            key={bIdx}
+                            className={`${topGapClass} ${hasDropCap ? 'flow-root' : ''} ${
+                              block.indent ? 'pl-6 sm:pl-8' : ''
+                            } ${allRight ? 'text-right' : ''}`}
                           >
-                            {verseSup}
-                            {v.lines.map((line, lineIdx) => (
-                              <React.Fragment key={lineIdx}>
-                                {lineIdx === 0 ? firstLineContent : line}
-                                {lineIdx < v.lines.length - 1 && <br />}
-                              </React.Fragment>
-                            ))}
-                          </span>
+                            {block.items.map((item, iIdx) => {
+                              const hasItemDropCap = item.isDropCap && Boolean(splitDropCap(item.text));
+                              return (
+                                <React.Fragment key={item.key}>
+                                  {iIdx > 0 && ' '}
+                                  {renderVerseSup(item.verseNum, hasItemDropCap)}
+                                  {item.right && !allRight ? (
+                                    <span className="block text-right mt-1">
+                                      {renderDropCapOrText(item.text, item.isDropCap)}
+                                    </span>
+                                  ) : (
+                                    <span>{renderDropCapOrText(item.text, item.isDropCap)}</span>
+                                  )}
+                                </React.Fragment>
+                              );
+                            })}
+                          </p>
                         );
                       }
 
+                      if (block.kind === 'list') {
+                        return (
+                          <div key={bIdx} className={`${topGapClass} space-y-1 leading-[1.68]`}>
+                            {block.lines.map((line) => {
+                              const hasLineDropCap =
+                                line.isDropCap && Boolean(splitDropCap(line.text));
+                              return (
+                                <div
+                                  key={line.key}
+                                  className={hasLineDropCap ? 'flow-root' : 'pl-5 -indent-5'}
+                                >
+                                  {renderVerseSup(line.verseNum, hasLineDropCap)}
+                                  {renderDropCapOrText(line.text, line.isDropCap)}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        );
+                      }
+
+                      // Poetry stanza
                       return (
-                        <React.Fragment key={`${v.chapter}:${v.verse}`}>
-                          {verseSup}
-                          <span>{firstLineContent} </span>
-                        </React.Fragment>
+                        <div key={bIdx} className={`${topGapClass} space-y-0.5 leading-[1.68]`}>
+                          {block.lines.map((line) => {
+                            const hasLineDropCap =
+                              line.isDropCap && Boolean(splitDropCap(line.text));
+                            const lineIndentClass = line.right
+                              ? 'text-right pt-0.5'
+                              : hasLineDropCap
+                              ? 'flow-root'
+                              : line.indent === 2
+                              ? 'pl-14 -indent-4'
+                              : line.indent === 1
+                              ? 'pl-10 -indent-5'
+                              : 'pl-5 -indent-5';
+
+                            return (
+                              <div key={line.key} className={lineIndentClass}>
+                                {renderVerseSup(line.verseNum, hasLineDropCap)}
+                                {renderDropCapOrText(line.text, line.isDropCap)}
+                              </div>
+                            );
+                          })}
+                        </div>
                       );
                     })}
                   </div>
@@ -180,10 +349,9 @@ export function PassageReader({
                       : 'border-current opacity-45'
                   }`}
                 >
-                  <Check
+                  <CurvedTick
                     className="w-2.5 h-2.5"
-                    strokeWidth={4.5}
-                    aria-hidden="true"
+                    strokeWidth={2.7}
                   />
                 </span>
                 <span>Read</span>

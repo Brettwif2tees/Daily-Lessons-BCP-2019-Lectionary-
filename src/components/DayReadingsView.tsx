@@ -15,7 +15,7 @@ import {
   TextSize,
 } from '../types';
 import { PassageReader } from './PassageReader';
-import { SectionIcon } from './SectionIcons';
+import { CurvedTick, SectionIcon } from './SectionIcons';
 import {
   getLectionaryDayOffline,
   getScriptureBatchOffline,
@@ -255,20 +255,26 @@ export function DayReadingsView({
     };
   }, [allCitations.join('|'), retryToken]);
 
-  const visibleSections = useMemo(() => {
+  const orderedSections = useMemo(() => {
     if (!activeGroups) return [];
-    const nonEmpty = TYPE_ORDER.filter((t) => activeGroups[t.key].length > 0);
-    if (!currentTypeFilter) return nonEmpty;
-    return nonEmpty.filter((t) => t.key === currentTypeFilter);
-  }, [activeGroups, currentTypeFilter]);
+    return TYPE_ORDER.filter((t) => activeGroups[t.key].length > 0).map((t, index) => ({
+      ...t,
+      lessonTitle: `Lesson ${index + 1}`,
+    }));
+  }, [activeGroups]);
+
+  const visibleSections = useMemo(() => {
+    if (!currentTypeFilter) return orderedSections;
+    return orderedSections.filter((s) => s.key === currentTypeFilter);
+  }, [orderedSections, currentTypeFilter]);
 
   const handleCopyCitations = async () => {
     if (!activeContext || !activeGroups) return;
     const lines: string[] = [activeContext.title, activeContext.dateLine, ''];
-    for (const t of TYPE_ORDER) {
-      const list = activeGroups[t.key];
+    for (const s of orderedSections) {
+      const list = activeGroups[s.key];
       if (list.length > 0) {
-        lines.push(`${t.label}: ${list.map((l) => l.citation).join('; ')}`);
+        lines.push(`${s.label}: ${list.map((l) => l.citation).join('; ')}`);
       }
     }
     try {
@@ -385,6 +391,23 @@ export function DayReadingsView({
           )}
         </div>
 
+        {activeContext.commemorations.length > 0 && (
+          <div
+            className={`space-y-1 ${
+              !browsedEntry ? 'pl-[2.875rem] sm:pl-[3.5rem]' : ''
+            } max-w-4xl`}
+          >
+            <div className="text-[11px] font-semibold uppercase tracking-widest text-[#6f5c49] dark:text-stone-400">
+              Commemoration
+            </div>
+            {activeContext.commemorations.map((c, i) => (
+              <p key={i} className="text-xs sm:text-sm leading-relaxed text-[#5e4c3a] dark:text-stone-400">
+                {c}
+              </p>
+            ))}
+          </div>
+        )}
+
         {activeContext.alternateCycleOption && (
           <div className="pt-2 flex flex-wrap items-center gap-2">
             <span className="text-xs text-[#6f5c49] dark:text-stone-400 mr-1">
@@ -428,20 +451,19 @@ export function DayReadingsView({
           aria-label="Filter lessons by Scripture type"
           className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#e8dcc0]/80 dark:bg-stone-800/70"
         >
-          {TYPE_ORDER.map((t) => {
-            const count = activeGroups[t.key].length;
-            if (count === 0) return null;
-            const active = currentTypeFilter === t.key;
-            const sectionDone = activeGroups[t.key].every((_, idx) =>
-              Boolean(readMap[getLessonReadKey(t.key, idx)])
+          {orderedSections.map((s) => {
+            const count = activeGroups[s.key].length;
+            const active = currentTypeFilter === s.key;
+            const sectionDone = activeGroups[s.key].every((_, idx) =>
+              Boolean(readMap[getLessonReadKey(s.key, idx)])
             );
             return (
               <button
-                key={t.key}
+                key={s.key}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setTypeFilter(t.key)}
+                onClick={() => setTypeFilter(s.key)}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[36px] sm:py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-[#faf4e4] dark:bg-[#1c1917] text-[#2c2117] dark:text-stone-100 shadow-xs'
@@ -449,11 +471,11 @@ export function DayReadingsView({
                 }`}
               >
                 <span>
-                  {t.shortLabel}
+                  {s.shortLabel}
                   {count > 1 ? ` (${count})` : ''}
                 </span>
                 <SectionIcon
-                  type={t.key}
+                  type={s.key}
                   className={`w-[22px] h-[22px] shrink-0 ${
                     active ? 'text-[#8c2f10] dark:text-[#e07a5f]' : 'opacity-75'
                   }`}
@@ -463,7 +485,7 @@ export function DayReadingsView({
                     className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border-[1.5px] border-current bg-current/10 opacity-60 shrink-0"
                     aria-label="Read"
                   >
-                    <Check className="w-2.5 h-2.5" strokeWidth={4.5} aria-hidden="true" />
+                    <CurvedTick className="w-2.5 h-2.5" strokeWidth={2.7} />
                   </span>
                 )}
               </button>
@@ -505,22 +527,27 @@ export function DayReadingsView({
                 id={`section-${section.key}`}
                 className={idx > 0 ? 'pt-10 border-t border-[#d8c9a8] dark:border-stone-800' : ''}
               >
-                <div className="mb-8 flex items-baseline justify-between gap-4">
-                  <h2 className="font-editorial text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-[#2c2117] dark:text-stone-100 flex items-center gap-3">
-                    <span>{section.label}</span>
-                    <SectionIcon
-                      type={section.key}
-                      className="w-8 h-8 sm:w-9 sm:h-9 text-[#8c2f10] dark:text-[#e07a5f] shrink-0"
-                    />
-                    {sectionDone && (
-                      <span
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full border-[1.75px] border-current bg-current/10 opacity-60 shrink-0"
-                        aria-label="Section read"
-                      >
-                        <Check className="w-3 h-3" strokeWidth={4.5} aria-hidden="true" />
-                      </span>
-                    )}
-                  </h2>
+                <div className="mb-8 flex items-end justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="text-[11px] sm:text-xs font-medium tracking-widest uppercase text-[#6f5c49] dark:text-stone-400">
+                      {section.lessonTitle}
+                    </div>
+                    <h2 className="font-editorial text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-[#2c2117] dark:text-stone-100 flex items-center gap-3">
+                      <span>{section.label}</span>
+                      <SectionIcon
+                        type={section.key}
+                        className="w-8 h-8 sm:w-9 sm:h-9 text-[#8c2f10] dark:text-[#e07a5f] shrink-0"
+                      />
+                      {sectionDone && (
+                        <span
+                          className="inline-flex items-center justify-center w-4 h-4 rounded-full border-[1.75px] border-current bg-current/10 opacity-60 shrink-0"
+                          aria-label="Section read"
+                        >
+                          <CurvedTick className="w-3 h-3" strokeWidth={2.7} />
+                        </span>
+                      )}
+                    </h2>
+                  </div>
                   <span className="text-xs text-[#6f5c49] dark:text-stone-400 tabular-nums">
                     {items.length} {items.length === 1 ? 'lesson' : 'lessons'}
                   </span>
@@ -558,37 +585,47 @@ export function DayReadingsView({
               Lesson Index
             </h2>
             <dl className="space-y-4">
-              {TYPE_ORDER.map((t) => {
-                const items = activeGroups[t.key];
-                if (items.length === 0) return null;
+              {orderedSections.map((s) => {
+                const items = activeGroups[s.key];
                 return (
-                  <div key={t.key} className="space-y-1">
+                  <div key={s.key} className="space-y-1">
                     <dt className="text-xs font-medium text-[#6f5c49] dark:text-stone-400">
                       <a
-                        href={`#section-${t.key}`}
+                        href={`#section-${s.key}`}
                         onClick={() => {
-                          if (currentTypeFilter !== t.key) {
-                            setTypeFilter(t.key);
+                          if (currentTypeFilter !== s.key) {
+                            setTypeFilter(s.key);
                           }
                         }}
                         className="inline-flex items-center gap-1.5 hover:text-[#8c2f10] dark:hover:text-[#e07a5f] transition-colors"
                       >
-                        <span>{t.label}</span>
+                        <span>{s.label}</span>
                         <SectionIcon
-                          type={t.key}
+                          type={s.key}
                           className="w-5 h-5 text-[#8c2f10] dark:text-[#e07a5f] shrink-0"
                         />
                       </a>
                     </dt>
                     <dd className="space-y-1">
-                      {items.map((item, i) => (
-                        <div
-                          key={`${item.citation}-${i}`}
-                          className="font-editorial text-base font-medium text-[#2c2117] dark:text-stone-100"
-                        >
-                          {item.citation}
-                        </div>
-                      ))}
+                      {items.map((item, i) => {
+                        const itemRead = Boolean(readMap[getLessonReadKey(s.key, i)]);
+                        return (
+                          <div
+                            key={`${item.citation}-${i}`}
+                            className="font-editorial text-base font-medium text-[#2c2117] dark:text-stone-100 flex items-center gap-2"
+                          >
+                            <span>{item.citation}</span>
+                            {itemRead && (
+                              <span
+                                className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border-[1.5px] border-current bg-current/10 opacity-60 shrink-0"
+                                aria-label="Read"
+                              >
+                                <CurvedTick className="w-2.5 h-2.5" strokeWidth={2.7} />
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
                     </dd>
                   </div>
                 );
@@ -615,19 +652,6 @@ export function DayReadingsView({
               )}
             </button>
           </div>
-
-          {activeContext.commemorations.length > 0 && (
-            <div className="pt-6 border-t border-[#d8c9a8] dark:border-stone-800 space-y-2">
-              <div className="text-xs font-semibold uppercase tracking-widest text-[#6f5c49] dark:text-stone-400">
-                Commemoration
-              </div>
-              {activeContext.commemorations.map((c, i) => (
-                <p key={i} className="text-xs leading-relaxed text-[#5e4c3a] dark:text-stone-400">
-                  {c}
-                </p>
-              ))}
-            </div>
-          )}
         </aside>
       </div>
     </main>

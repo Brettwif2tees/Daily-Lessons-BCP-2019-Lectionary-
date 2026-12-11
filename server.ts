@@ -15,15 +15,80 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
 const isProd = process.env.NODE_ENV === 'production';
 
+interface StoredLineObj {
+  t: string;
+  i?: number;
+  r?: boolean;
+}
+
+type StoredLine = string | StoredLineObj;
+
+interface StoredPart {
+  k: 'p' | 'v' | 'l';
+  b?: 1 | 2;
+  i?: number;
+  lines: StoredLine[];
+}
+
 interface StoredVerse {
   verse: number;
-  lines: string[];
+  lines?: string[];
+  parts?: StoredPart[];
+}
+
+export interface VerseLine {
+  text: string;
+  indent?: number;
+  right?: boolean;
+}
+
+export interface VersePart {
+  kind: 'prose' | 'poetry' | 'list';
+  newBlock?: boolean;
+  extraSpace?: boolean;
+  indent?: number;
+  lines: VerseLine[];
 }
 
 export interface CleanVerse {
   chapter: number;
   verse: number;
   lines: string[];
+  parts: VersePart[];
+}
+
+function expandStoredVerse(chapter: number, v: StoredVerse): CleanVerse {
+  if (v.parts && v.parts.length > 0) {
+    const parts: VersePart[] = v.parts.map((p) => ({
+      kind: p.k === 'v' ? 'poetry' : p.k === 'l' ? 'list' : 'prose',
+      ...(p.b ? { newBlock: true } : {}),
+      ...(p.b === 2 ? { extraSpace: true } : {}),
+      ...(p.i ? { indent: p.i } : {}),
+      lines: p.lines.map((l) =>
+        typeof l === 'string'
+          ? { text: l }
+          : {
+              text: l.t,
+              ...(l.i ? { indent: l.i } : {}),
+              ...(l.r ? { right: true } : {}),
+            }
+      ),
+    }));
+    const flatLines = parts.flatMap((p) => p.lines.map((l) => l.text));
+    return { chapter, verse: v.verse, lines: flatLines, parts };
+  }
+  const rawLines = v.lines ?? [];
+  return {
+    chapter,
+    verse: v.verse,
+    lines: rawLines,
+    parts: [
+      {
+        kind: rawLines.length > 1 ? 'poetry' : 'prose',
+        lines: rawLines.map((text) => ({ text })),
+      },
+    ],
+  };
 }
 
 export interface PassageSegmentResult {
@@ -110,8 +175,11 @@ function fetchScripturePassage(
       const maxV = ch === seg.endChapter ? seg.endVerse : 999;
 
       for (const v of chVerses) {
-        if (v.verse >= minV && v.verse <= maxV && v.lines.length > 0) {
-          collected.push({ chapter: ch, verse: v.verse, lines: v.lines });
+        if (v.verse >= minV && v.verse <= maxV) {
+          const clean = expandStoredVerse(ch, v);
+          if (clean.lines.length > 0) {
+            collected.push(clean);
+          }
         }
       }
     }

@@ -14,12 +14,62 @@ import {
   ScripturePassageResponse,
 } from '../types';
 
+interface StoredLineObj {
+  t: string;
+  i?: number;
+  r?: boolean;
+}
+
+type StoredLine = string | StoredLineObj;
+
+interface StoredPart {
+  k: 'p' | 'v' | 'l';
+  b?: 1 | 2;
+  i?: number;
+  lines: StoredLine[];
+}
+
 interface StoredVerse {
   verse: number;
-  lines: string[];
+  lines?: string[];
+  parts?: StoredPart[];
 }
 
 type ScriptureStore = Record<string, StoredVerse[]>;
+
+function expandStoredVerse(chapter: number, v: StoredVerse) {
+  if (v.parts && v.parts.length > 0) {
+    const parts = v.parts.map((p) => ({
+      kind: (p.k === 'v' ? 'poetry' : p.k === 'l' ? 'list' : 'prose') as 'prose' | 'poetry' | 'list',
+      ...(p.b ? { newBlock: true } : {}),
+      ...(p.b === 2 ? { extraSpace: true } : {}),
+      ...(p.i ? { indent: p.i } : {}),
+      lines: p.lines.map((l) =>
+        typeof l === 'string'
+          ? { text: l }
+          : {
+              text: l.t,
+              ...(l.i ? { indent: l.i } : {}),
+              ...(l.r ? { right: true } : {}),
+            }
+      ),
+    }));
+    const flatLines = parts.flatMap((p) => p.lines.map((l) => l.text));
+    return { chapter, verse: v.verse, lines: flatLines, parts };
+  }
+  const rawLines = v.lines ?? [];
+  return {
+    chapter,
+    verse: v.verse,
+    lines: rawLines,
+    parts: [
+      {
+        kind: (rawLines.length > 1 ? 'poetry' : 'prose') as 'prose' | 'poetry',
+        lines: rawLines.map((text) => ({ text })),
+      },
+    ],
+  };
+}
 
 let csbPromise: Promise<ScriptureStore> | null = null;
 let apocryphaPromise: Promise<ScriptureStore> | null = null;
@@ -176,8 +226,11 @@ export async function getScriptureBatchOffline(
           const maxV = ch === seg.endChapter ? seg.endVerse : 999;
 
           for (const v of chVerses) {
-            if (v.verse >= minV && v.verse <= maxV && v.lines.length > 0) {
-              collected.push({ chapter: ch, verse: v.verse, lines: v.lines });
+            if (v.verse >= minV && v.verse <= maxV) {
+              const clean = expandStoredVerse(ch, v);
+              if (clean.lines.length > 0) {
+                collected.push(clean);
+              }
             }
           }
         }
