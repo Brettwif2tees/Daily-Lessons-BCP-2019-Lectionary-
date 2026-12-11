@@ -196,17 +196,27 @@ export function PassageReader({
                 });
               }
 
-              const renderDropCapOrText = (text: string, isDropCap: boolean) => {
+              const renderDropCapOrText = (
+                text: string,
+                isDropCap: boolean,
+                compactCap = false
+              ) => {
                 const dropCapParts = isDropCap ? splitDropCap(text) : null;
                 if (!dropCapParts) return text;
                 return (
                   <>
                     {dropCapParts.prefix && (
-                      <span className="float-left mr-0.5 mt-[0.3em] font-semibold leading-none text-[#8c2f10] dark:text-[#e07a5f]">
+                      <span className="float-left mr-0.5 mt-[0.26em] font-semibold leading-none text-[#8c2f10] dark:text-[#e07a5f]">
                         {dropCapParts.prefix}
                       </span>
                     )}
-                    <span className="font-editorial float-left text-[3.35em] font-semibold leading-[0.82] mr-[0.18em] mt-[0.09em] text-[#8c2f10] dark:text-[#e07a5f]">
+                    <span
+                      className={`font-editorial float-left font-semibold leading-[0.82] mr-[0.18em] text-[#8c2f10] dark:text-[#e07a5f] ${
+                        compactCap
+                          ? 'text-[2.95em] mt-[0.07em]'
+                          : 'text-[3.35em] mt-[0.09em]'
+                      }`}
+                    >
                       {dropCapParts.letter}
                     </span>
                     {dropCapParts.rest}
@@ -279,18 +289,27 @@ export function PassageReader({
                       }
 
                       if (block.kind === 'list') {
+                        const blockHasDropCap = block.lines.some(
+                          (line) => line.isDropCap && Boolean(splitDropCap(line.text))
+                        );
                         return (
-                          <div key={bIdx} className={`${topGapClass} space-y-1 leading-[1.68]`}>
-                            {block.lines.map((line) => {
+                          <div
+                            key={bIdx}
+                            className={`${topGapClass} space-y-1 leading-[1.68] ${
+                              blockHasDropCap ? 'flow-root' : ''
+                            }`}
+                          >
+                            {block.lines.map((line, lIdx) => {
                               const hasLineDropCap =
                                 line.isDropCap && Boolean(splitDropCap(line.text));
+                              const besideDropCap = blockHasDropCap && lIdx <= 1;
                               return (
                                 <div
                                   key={line.key}
-                                  className={hasLineDropCap ? 'flow-root' : 'pl-5 -indent-5'}
+                                  className={besideDropCap ? '' : 'pl-5 -indent-5'}
                                 >
                                   {renderVerseSup(line.verseNum, hasLineDropCap)}
-                                  {renderDropCapOrText(line.text, line.isDropCap)}
+                                  {renderDropCapOrText(line.text, line.isDropCap, true)}
                                 </div>
                               );
                             })}
@@ -299,15 +318,28 @@ export function PassageReader({
                       }
 
                       // Poetry stanza
+                      const blockHasDropCap = block.lines.some(
+                        (line) => line.isDropCap && Boolean(splitDropCap(line.text))
+                      );
                       return (
-                        <div key={bIdx} className={`${topGapClass} space-y-0.5 leading-[1.68]`}>
-                          {block.lines.map((line) => {
+                        <div
+                          key={bIdx}
+                          className={`${topGapClass} space-y-0.5 leading-[1.68] ${
+                            blockHasDropCap ? 'flow-root' : ''
+                          }`}
+                        >
+                          {block.lines.map((line, lIdx) => {
                             const hasLineDropCap =
                               line.isDropCap && Boolean(splitDropCap(line.text));
+                            const besideDropCap = blockHasDropCap && lIdx <= 1;
                             const lineIndentClass = line.right
                               ? 'text-right pt-0.5'
-                              : hasLineDropCap
-                              ? 'flow-root'
+                              : besideDropCap
+                              ? line.indent === 2
+                                ? 'indent-7'
+                                : line.indent === 1
+                                ? 'indent-4'
+                                : ''
                               : line.indent === 2
                               ? 'pl-14 -indent-4'
                               : line.indent === 1
@@ -317,7 +349,7 @@ export function PassageReader({
                             return (
                               <div key={line.key} className={lineIndentClass}>
                                 {renderVerseSup(line.verseNum, hasLineDropCap)}
-                                {renderDropCapOrText(line.text, line.isDropCap)}
+                                {renderDropCapOrText(line.text, line.isDropCap, true)}
                               </div>
                             );
                           })}
